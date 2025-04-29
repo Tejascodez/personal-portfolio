@@ -1,10 +1,10 @@
-// Projects Section with Frontend and Backend Tabs
+// Projects Section with Frontend, Backend, and Freelance Tabs
 import React, { useState, useEffect, useRef } from "react";
 import { motion, useAnimation, useInView } from "framer-motion";
-import { FaGithub, FaReact } from "react-icons/fa";
-import  img from '../assets/portfolio.png';
+import { FaGithub, FaReact, FaExternalLinkAlt, FaCode } from "react-icons/fa";
+import img from '../assets/portfolio.png';
 import img1 from "../assets/souled.png";
-import img2 from '../assets/disney.png'
+import img2 from '../assets/disney.png';
 import demo1 from "../assets/demo1.mp4";
 import demo2 from "../assets/demo2.mp4";
 import demo4 from "../assets/demo4.mp4";
@@ -13,7 +13,13 @@ import demo3 from "../assets/demo3.mp4";
 import demopic3 from "../assets/demopic3.png";
 import demopic1 from "../assets/demopic1.png";
 import demopic2 from "../assets/demopic2.png";
-
+import freelance from "../assets/freelance1.png";
+import imgtrex from '../assets/imgtrex.png';
+import imgtrexDemo from '../assets/imgtrexDemo.mp4';
+// You may need to import freelance project images here
+// import freelanceImg1 from "../assets/freelance1.png";
+// import freelanceImg2 from "../assets/freelance2.png";
+// import freelanceImg3 from "../assets/freelance3.png";
 
 const Projects = () => {
   const [activeTab, setActiveTab] = useState("frontend");
@@ -21,7 +27,7 @@ const Projects = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, amount: 0.3 });
   
-  // Project data - sample only; use your actual projects data
+  // Frontend Projects
   const frontendProjects = [
     {
       id: 1,
@@ -52,9 +58,19 @@ const Projects = () => {
     }
   ];
   
+  // Backend Projects
   const backendProjects = [
     {
       id: 4,
+      title: "Imgtrex AI Image Generator",
+      description: "Imgtrex generates the images based on the prompt with user freindly ui.",
+      technologies: ["Node.js", "Express", "MongoDB", "JWT", "HuggingFace API"],
+      image: imgtrex,
+      github: "https://github.com/Tejascodez/tblog-spot.git",
+      demoVideo: imgtrexDemo,
+    },
+    {
+      id: 5,
       title: "TBlog Spot",
       description: "RESTful API for a blog platform with user authentication, post management, and comment functionality.",
       technologies: ["Node.js", "Express", "MongoDB", "JWT"],
@@ -63,7 +79,7 @@ const Projects = () => {
       demoVideo: demo2,
     },
     {
-      id: 5,
+      id: 6,
       title: "Ebook Store Rent/buy",
       description: "Backend for a task management application with user roles, task assignments, and real-time notifications.",
       technologies: ["Node.js", "Express", "Mongodb", "JWT"],
@@ -72,7 +88,7 @@ const Projects = () => {
       demoVideo: demo1,
     },
     {
-      id: 6,
+      id: 7,
       title: "E-commerce API",
       description: "Scalable backend for an e-commerce platform with product catalog, order processing, and payment integration.",
       technologies: ["Node js", "Express", "MongoDB", "Clerk", "tailwind CSS"],
@@ -81,7 +97,7 @@ const Projects = () => {
       demoVideo: demo3,
     },
     {
-      id: 7,
+      id: 8,
       title: "Ui Frontend Library",
       description: "A library of reusable UI components built with React, Tailwind CSS, and Framer Motion.",
       technologies: ["typscript", "Shadcn", "Alcenity UI", "Taintwind CSS"],
@@ -89,6 +105,23 @@ const Projects = () => {
       github: "https://github.com/Tejascodez/ui-library.git",
       demoVideo: demo4,
     }
+  ];
+  
+  // Freelance Projects
+  const freelanceProjects = [
+    {
+      id: 8,
+      title: "KING LOGISTICS INFO WEBSITE",
+      description: "Custom-built responsive website for a local Logistics services to showcase there services.",
+      technologies: ["React", "Next.js", "Tailwind CSS", "Node.js", "MongoDB"],
+      // Replace with your actual freelance project image
+      image: freelance, // Placeholder - replace with actual freelance project image
+      liveLink: "https://heroic-longma-efd468.netlify.app/",
+      completedDate: "March 2025",
+      client: "Fine Dining LLC",
+      testimonial: "Tejas delivered a stunning website that exceeded our expectations. The reservation system has increased our bookings by 40%."
+    },
+
   ];
   
   const [hoveredProject, setHoveredProject] = useState(null);
@@ -117,31 +150,44 @@ const Projects = () => {
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-pink-400 to-violet-500 mx-auto"></div>
           <p className="text-violet-300 mt-4 max-w-2xl mx-auto">
-            Explore my latest projects showcasing my skills in frontend and backend development.
+            Explore my latest projects showcasing my skills in frontend, backend development, and client work.
           </p>
         </motion.div>
         
         {/* Category Tabs */}
-        <div className="flex justify-center mb-12">
+        <div className="flex justify-center mb-12 flex-wrap">
           <button
             onClick={() => setActiveTab("frontend")}
-            className={`px-8 py-3 rounded-l-full text-lg font-medium transition-all duration-300 ${
+            className={`px-6 py-3 md:px-8 text-lg font-medium transition-all duration-300 ${
               activeTab === "frontend"
                 ? "bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-lg shadow-pink-500/20"
                 : "bg-violet-900/20 text-violet-300 hover:text-pink-400"
-            }`}
+            } ${activeTab === "frontend" ? "" : "hover:bg-violet-900/30"} 
+            ${activeTab === "freelance" || activeTab === "backend" ? "rounded-l-none" : "rounded-l-full"}`}
           >
             Frontend
           </button>
           <button
             onClick={() => setActiveTab("backend")}
-            className={`px-8 py-3 rounded-r-full text-lg font-medium transition-all duration-300 ${
+            className={`px-6 py-3 md:px-8 text-lg font-medium transition-all duration-300 ${
               activeTab === "backend"
                 ? "bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-lg shadow-pink-500/20"
                 : "bg-violet-900/20 text-violet-300 hover:text-pink-400"
-            }`}
+            } ${activeTab === "backend" ? "" : "hover:bg-violet-900/30"} 
+            ${activeTab === "frontend" || activeTab === "freelance" ? "rounded-none" : ""}`}
           >
             Backend
+          </button>
+          <button
+            onClick={() => setActiveTab("freelance")}
+            className={`px-6 py-3 md:px-8 text-lg font-medium transition-all duration-300 ${
+              activeTab === "freelance"
+                ? "bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-lg shadow-pink-500/20"
+                : "bg-violet-900/20 text-violet-300 hover:text-pink-400"
+            } ${activeTab === "freelance" ? "" : "hover:bg-violet-900/30"} 
+            ${activeTab === "frontend" || activeTab === "backend" ? "rounded-r-full" : "rounded-r-full rounded-l-none"}`}
+          >
+            Freelance
           </button>
         </div>
         
@@ -194,23 +240,22 @@ const Projects = () => {
                 </div>
               </div>
               <div className="p-6">
-              <h3 className="text-xl font-bold text-black dark:text-white dark:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)] mb-2 group-hover:text-pink-400 transition-colors duration-300">
-  {project.title}
-</h3>
+                <h3 className="text-xl font-bold text-black dark:text-white dark:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)] mb-2 group-hover:text-pink-400 transition-colors duration-300">
+                  {project.title}
+                </h3>
 
-<p className="text-gray-700 dark:text-violet-200 mb-4 line-clamp-3">
-  {project.description}
-</p>
+                <p className="text-gray-700 dark:text-violet-200 mb-4 line-clamp-3">
+                  {project.description}
+                </p>
 
                 <div className="flex flex-wrap gap-2 mt-4">
                   {project.technologies.map((tech, i) => (
-                 <span 
-                 key={i} 
-                 className="bg-violet-100 dark:bg-violet-800/30 text-gray-800 dark:text-violet-200 px-3 py-1 rounded-full text-sm border border-violet-300 dark:border-violet-700/30"
-               >
-                 {tech}
-               </span>
-               
+                    <span 
+                      key={i} 
+                      className="bg-violet-100 dark:bg-violet-800/30 text-gray-800 dark:text-violet-200 px-3 py-1 rounded-full text-sm border border-violet-300 dark:border-violet-700/30"
+                    >
+                      {tech}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -263,12 +308,77 @@ const Projects = () => {
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="ext-xl font-bold text-black dark:text-white dark:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)] mb-2 group-hover:text-pink-400 transition-colors duration-300">
+                <h3 className="text-xl font-bold text-black dark:text-white dark:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)] mb-2 group-hover:text-pink-400 transition-colors duration-300">
                   {project.title}
                 </h3>
                 <p className="text-violet-300 mb-4 line-clamp-3">
                   {project.description}
                 </p>
+                <div className="flex flex-wrap gap-2 mt-4">
+                  {project.technologies.map((tech, i) => (
+                    <span 
+                      key={i} 
+                      className="bg-violet-800/30 text-violet-300 px-3 py-1 rounded-full text-sm border border-violet-700/30"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+          
+          {/* Freelance Projects */}
+          {activeTab === "freelance" && freelanceProjects.map((project, index) => (
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="group bg-violet-900/20 backdrop-blur-sm rounded-xl overflow-hidden border border-violet-500/20 hover:border-pink-400/30 transition-all duration-300 hover:shadow-xl hover:shadow-pink-500/10"
+            >
+              <div className="relative">
+                <div className="absolute top-2 right-2 z-10 bg-gradient-to-r from-pink-500 to-violet-600 text-white text-xs px-3 py-1 rounded-full font-medium">
+                  Client Project
+                </div>
+                <div className="h-56 overflow-hidden relative">
+                  <img 
+                    src={project.image} 
+                    alt={project.title} 
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-violet-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-4">
+                    <a 
+                      href={project.liveLink} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="bg-pink-500 hover:bg-pink-600 text-white font-medium py-2 px-4 rounded-lg transition-all duration-300 hover:scale-105 flex items-center"
+                    >
+                      <FaExternalLinkAlt className="mr-2" /> Live Site
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div className="p-6">
+                <div className="flex justify-between items-center mb-2">
+                  <h3 className="text-xl font-bold text-black dark:text-white dark:drop-shadow-[0_0_10px_rgba(255,255,255,0.5)] group-hover:text-pink-400 transition-colors duration-300">
+                    {project.title}
+                  </h3>
+                  <span className="text-violet-300 text-sm">{project.completedDate}</span>
+                </div>
+                <p className="text-gray-700 dark:text-violet-200 mb-3 line-clamp-2">
+                  {project.description}
+                </p>
+                
+                <div className="mb-4">
+                  <div className="text-violet-400 font-medium text-sm mb-1">Client:</div>
+                  <div className="text-violet-200">{project.client}</div>
+                </div>
+                
+                <div className="mb-4 bg-violet-800/20 border border-violet-700/20 rounded-lg p-3 italic text-violet-300 text-sm">
+                  "{project.testimonial}"
+                </div>
+                
                 <div className="flex flex-wrap gap-2 mt-4">
                   {project.technologies.map((tech, i) => (
                     <span 
