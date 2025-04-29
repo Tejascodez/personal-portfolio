@@ -14,12 +14,8 @@ import demopic3 from "../assets/demopic3.png";
 import demopic1 from "../assets/demopic1.png";
 import demopic2 from "../assets/demopic2.png";
 import freelance from "../assets/freelance1.png";
-import imgtrex from '../assets/imgtrex.png';
-import imgtrexDemo from '../assets/imgtrexDemo.mp4';
-// You may need to import freelance project images here
-// import freelanceImg1 from "../assets/freelance1.png";
-// import freelanceImg2 from "../assets/freelance2.png";
-// import freelanceImg3 from "../assets/freelance3.png";
+import imgtrex from '../assets/Imgtrex.png';
+import imgtrexDemo from '../assets/ImgtrexDemo.mp4';
 
 const Projects = () => {
   const [activeTab, setActiveTab] = useState("frontend");
