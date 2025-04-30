@@ -181,7 +181,7 @@ const Projects = () => {
                 ? "bg-white text-black shadow-lg"
                 : "bg-black text-white border border-gray-800 hover:bg-gray-900"
             } ${activeTab === "frontend" ? "" : ""} 
-            ${activeTab === "freelance" || activeTab === "backend" ? "rounded-l-none" : "rounded-l-full"}`}
+            ${activeTab === "freelance" || activeTab === "backend" ? "rounded-l-none" : "rounded-l-full-none"}`}
           >
             Frontend
           </button>

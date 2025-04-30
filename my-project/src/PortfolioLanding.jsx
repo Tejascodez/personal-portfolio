@@ -23,7 +23,7 @@ const PortfolioLanding = () => {
   ];
 
   const handleDownload = () => {
-    const resumeUrl = './public/Tejas_Patil_9021956896.pdf';
+    const resumeUrl = '/public/Tejas_Patil_9021956896.pdf';
     const link = document.createElement('a');
     link.href = resumeUrl;
     link.download = 'Tejas_Patil_Resume.pdf';
@@ -174,14 +174,15 @@ const PortfolioLanding = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
             >
-            <h1 className="text-4xl md:text-6xl font-bold mb-4">
-  <span className={`block ${isDarkMode ? 'text-white' : 'text-black'}`}>
+<h1 className="text-4xl md:text-6xl font-bold mb-4">
+  <span className={`block ${isDarkMode ? 'text-white' : 'text-black'} font-serifFancy`}>
     Hello, I'm
   </span>
-  <span className="bg-gradient-to-r from-purple-500 to-pink-400 bg-clip-text text-transparent animate-gradient">
-    Tejas Patil
+  <span className="bg-gradient-to-r from-purple-500 to-pink-400 bg-clip-text text-transparent animate-gradient font-fancy">
+    TEJAS PATIL
   </span>
 </h1>
+
 
               <p className={`text-xl md:text-2xl ${isDarkMode ? 'text-gray-300' : 'text-gray-700'} font-medium`}>
                 {typedText}

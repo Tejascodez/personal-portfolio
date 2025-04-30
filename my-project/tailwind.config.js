@@ -5,7 +5,12 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        fancy: ['"Great Vibes"', 'cursive'],
+        serifFancy: ['"Playfair Display"', 'serif'],
+      },
+    },
   },
   plugins: [],
 }
