@@ -23,7 +23,7 @@ const PortfolioLanding = () => {
   ];
 
   const handleDownload = () => {
-    const resumeUrl = '/public/Tejas_Patil_9021956896.pdf';
+    const resumeUrl = '/Tejas_Patil_9021956896.pdf';
     const link = document.createElement('a');
     link.href = resumeUrl;
     link.download = 'Tejas_Patil_Resume.pdf';
