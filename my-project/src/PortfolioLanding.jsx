@@ -9,7 +9,7 @@ import Projects from "./components/Projects";
 import AboutMe from "./components/AboutMe";
 import ParticleBackground from "./components/ParticlesBackground";
 import CodeAnimation from "./components/CodingAnimation";
-
+import { jsPDF } from "jspdf";
 const PortfolioLanding = () => {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [typedText, setTypedText] = useState('');
@@ -21,15 +21,18 @@ const PortfolioLanding = () => {
     { icon: FaTwitter, url: 'https://twitter.com/tejastp834' },
     { icon: FaWhatsapp, url: 'https://wa.me/9021956896' }
   ];
-
-  const handleDownload = () => {
-    const resumeUrl = '/Tejas_Patil_9021956896.pdf';
-    const link = document.createElement('a');
-    link.href = resumeUrl;
-    link.download = 'Tejas_Patil_Resume.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  const handleDownload = async () => {
+    try {
+      const response = await fetch('/Tejas_Patil_9021956896.pdf');
+      const blob = await response.blob();
+      const arrayBuffer = await blob.arrayBuffer();
+  
+      const pdfDoc = new jsPDF();
+      pdfDoc.loadFile(arrayBuffer);
+      pdfDoc.save('Tejas_Patil_Resume.pdf');
+    } catch (error) {
+      console.error('Error downloading the PDF:', error);
+    }
   };
   
   useEffect(() => {
