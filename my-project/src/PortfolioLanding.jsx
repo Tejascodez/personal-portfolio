@@ -9,7 +9,7 @@ import Projects from "./components/Projects";
 import AboutMe from "./components/AboutMe";
 import ParticleBackground from "./components/ParticlesBackground";
 import CodeAnimation from "./components/CodingAnimation";
-import { jsPDF } from "jspdf";
+
 const PortfolioLanding = () => {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [typedText, setTypedText] = useState('');
@@ -21,20 +21,7 @@ const PortfolioLanding = () => {
     { icon: FaTwitter, url: 'https://twitter.com/tejastp834' },
     { icon: FaWhatsapp, url: 'https://wa.me/9021956896' }
   ];
-  const handleDownload = async () => {
-    try {
-      const response = await fetch('/Tejas_Patil_9021956896.pdf');
-      const blob = await response.blob();
-      const arrayBuffer = await blob.arrayBuffer();
-  
-      const pdfDoc = new jsPDF();
-      pdfDoc.loadFile(arrayBuffer);
-      pdfDoc.save('Tejas_Patil_Resume.pdf');
-    } catch (error) {
-      console.error('Error downloading the PDF:', error);
-    }
-  };
-  
+
   useEffect(() => {
     // Set initial theme based on user preference
     const userPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -219,12 +206,15 @@ const PortfolioLanding = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
             >
-          <button 
-  className={`bg-black dark:bg-white text-white dark:text-black font-semibold py-3 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:bg-indigo-600 hover:shadow-indigo-400 hover:text-white ${isDarkMode ? 'shadow-white/10' : 'shadow-black/10'}`}
-  onClick={handleDownload}
+<a
+  href="https://drive.google.com/file/d/1QMv9QgcMzWEvL8Up_4RG8PH811d20p3X/view?usp=drive_link"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="bg-black dark:bg-white text-white dark:text-black font-semibold py-3 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:bg-indigo-600 hover:shadow-indigo-400 hover:text-white"
 >
-  Download CV
-</button>
+  View Resume
+</a>
+
 
 <a 
   href="mailto:tejastp834@gmail.com"
@@ -289,6 +279,7 @@ const PortfolioLanding = () => {
         </header>
 
         <AboutMe />
+        
         <Projects />
       </motion.div>
     </div>
