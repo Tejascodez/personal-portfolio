@@ -8,7 +8,7 @@ export default function HeroPanel() {
 
   return (
     <section id="home">
-      <SectionTitle eyebrow="Portfolio" title="Tejasss" />
+      <SectionTitle title="Tejasss" />
 
       <div
         style={{
@@ -27,7 +27,7 @@ export default function HeroPanel() {
               textTransform: "uppercase",
             }}
           >
-            Software
+            Backend
           </h1>
           <div
             className="hero-title"

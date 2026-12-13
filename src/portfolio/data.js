@@ -35,11 +35,15 @@ import {
   SiTypescript,
 } from "react-icons/si";
 import cafeImg from "../assets/cafe.png";
+import chessImg from "../assets/chess.png";
+import collabImg from "../assets/collab.png";
+import cinebotImg from "../assets/cinebot.png";
 import cdaImg from "../assets/codementorai.png";
 import demopic1Img from "../assets/demopic1.png";
 import demopic8Img from "../assets/demo8.png";
 import excaliImg from "../assets/excali.png";
 import freelanceImg from "../assets/freelance1.png";
+import fungameImg from "../assets/fungame.png";
 import imgtrexImg from "../assets/Imgtrex.png";
 import profileImg from "../assets/pic3.png";
 
@@ -47,7 +51,36 @@ export { ArrowUpRight, Briefcase, Code, Github, profileImg };
 
 export const projectsData = [
   {
+    title: "CineBot",
+    category: "AI",
+    featured: true,
+    desc: "Movie ticket booking platform with a Gemini-powered conversational booking assistant. Redis + PostgreSQL seat locking, JWT auth with rotating refresh tokens, idempotent payments, and a transactional outbox.",
+    thumb: cinebotImg,
+    tags: ["Spring Boot", "PostgreSQL", "Redis", "Gemini API"],
+    github: "https://github.com/Tejascodez/CINEBOT.git",
+  },
+  {
+    title: "Multiplayer Chess",
+    category: "Backend",
+    featured: true,
+    desc: "Real-time multiplayer chess with live move sync over WebSockets (STOMP), server-side legal move validation, and turn-based game state.",
+    thumb: chessImg,
+    tags: ["Java", "Spring Boot", "WebSocket", "React"],
+    github: "https://github.com/Tejascodez/real-time-chess-multiplayer.git",
+  },
+  {
+    title: "Collab Board",
+    category: "Backend",
+    featured: true,
+    desc: "Real-time collaborative whiteboard on Spring Boot microservices (auth + board services). Redis Pub/Sub fans out STOMP WebSocket events across instances so every collaborator stays in sync, with JWT auth and PostgreSQL persistence.",
+    thumb: collabImg,
+    tags: ["Spring Boot", "Redis Pub/Sub", "WebSocket", "PostgreSQL", "Docker"],
+    github: "https://github.com/Tejascodez/collab-board.git",
+  },
+  {
     title: "MCQ Generator",
+    category: "AI",
+    featured: true,
     desc: "Generates MCQs from video inputs using LLMs and speech-to-text.",
     thumb: demopic8Img,
     tags: ["TypeScript", "LLama", "Whisper API"],
@@ -55,6 +88,8 @@ export const projectsData = [
   },
   {
     title: "CodeMentor",
+    category: "AI",
+    featured: true,
     desc: "AI-powered coding platform with real-time feedback and code execution.",
     thumb: cdaImg,
     tags: ["Node.js", "MongoDB", "Gemini API"],
@@ -63,6 +98,7 @@ export const projectsData = [
   },
   {
     title: "Chat-BOT",
+    category: "AI",
     desc: "AI-powered chatbot that delivers intelligent real-time conversations using natural language processing.",
     thumb: cdaImg,
     tags: ["TypeScript", "LLama", "Whisper API"],
@@ -70,6 +106,7 @@ export const projectsData = [
   },
   {
     title: "Imgtrex Generator",
+    category: "AI",
     desc: "Text-to-image generator using open-source HuggingFace models.",
     thumb: imgtrexImg,
     tags: ["Node.js", "Express", "HuggingFace"],
@@ -77,6 +114,7 @@ export const projectsData = [
   },
   {
     title: "Excali Clone",
+    category: "Full-Stack",
     desc: "Collaborative browser-based drawing app with real-time diagramming.",
     thumb: excaliImg,
     tags: ["React", "Node.js", "Canvas API"],
@@ -85,6 +123,7 @@ export const projectsData = [
   },
   {
     title: "King Logistics",
+    category: "Freelance",
     desc: "Custom logistics website with booking and tracking system. Freelance.",
     thumb: freelanceImg,
     tags: ["React", "CSS", "Node.js"],
@@ -92,6 +131,7 @@ export const projectsData = [
   },
   {
     title: "TBlog Spot",
+    category: "Full-Stack",
     desc: "RESTful blog platform with authentication, post management, and comments.",
     thumb: demopic1Img,
     tags: ["Node.js", "Express", "MongoDB"],
@@ -99,10 +139,20 @@ export const projectsData = [
   },
   {
     title: "TVV Cafe",
+    category: "Full-Stack",
     desc: "Modern self-service cafe ordering kiosk inspired by McDonald's digital ordering experience.",
     thumb: cafeImg,
     tags: ["Node.js", "Express", "MongoDB"],
     github: "https://github.com/Tejascodez/TVV-Cafe.git",
+  },
+  {
+    title: "Saffron Bay",
+    category: "Vibe Coding",
+    desc: "Open-world driving game in the browser. Garage with upgradeable cars and bikes, plus a 10-level race mode against physics-driven AI opponents.",
+    thumb: fungameImg,
+    tags: ["TypeScript", "Three.js", "Rapier", "Vite"],
+    github: "https://github.com/Tejascodez/fun-game-saffronbay.git",
+    demo: "https://fun-game-saffronbay.vercel.app",
   },
 ];
 
@@ -152,7 +202,7 @@ export const profile = {
   role: "Full-Stack Developer",
   availability: "Available",
   intro:
-    "Building practical full-stack products with a strong focus on scalable backend systems, polished frontend experiences, and AI-assisted workflows.",
+    "Building scalable backend systems and practical full-stack products, with a growing passion for AI engineering: integrating LLMs, building intelligent assistants, and shipping AI-powered features to production.",
   shortBio:
     "A software engineer focused on shipping useful products, learning fast, and combining system design with modern web development.",
   stats: [

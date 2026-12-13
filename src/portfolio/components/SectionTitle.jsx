@@ -5,6 +5,7 @@ export default function SectionTitle({ eyebrow, title, description }) {
 
   return (
     <div style={{ marginBottom: 24 }}>
+      {eyebrow ? (
       <div
         style={{
           display: "inline-flex",
@@ -22,6 +23,7 @@ export default function SectionTitle({ eyebrow, title, description }) {
       >
         {eyebrow}
       </div>
+      ) : null}
       <h2
         style={{
           margin: 0,
