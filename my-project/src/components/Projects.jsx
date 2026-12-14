@@ -7,7 +7,6 @@ import { Github, Globe, Video } from 'lucide-react';
 import img from '../assets/portfolio.png';
 import img1 from "../assets/souled.png";
 import img2 from '../assets/disney.png';
-import demo1 from "../assets/demo1.mp4";
 import demo2 from "../assets/demo2.mp4";
 import demo4 from "../assets/demo4.mp4";
 import demopic4 from "../assets/demo4.png";
@@ -18,7 +17,6 @@ import demopic2 from "../assets/demopic2.png";
 import freelance from "../assets/freelance1.png";
 import cda from  "../assets/codementorai.png";
 import imgtrex from '../assets/Imgtrex.png';
-import imgtrexDemo from '../assets/ImgtrexDemo.mp4';
 import dempic8 from '../assets/demo8.png';
 import excali from '../assets/excali.png';
 
@@ -273,7 +271,6 @@ const Projects = () => {
       technologies: ["Node.js", "Express", "MongoDB", "HuggingFace"],
       image: imgtrex,
       github: "https://github.com/Tejascodez/Imgtrex.git",
-      demoVideo: imgtrexDemo
     },
     {
       id: "be-3",
@@ -291,7 +288,6 @@ const Projects = () => {
       technologies: ["Node.js", "Express", "MongoDB", "JWT"],
       image: demopic2,
       github: "https://github.com/Tejascodez/Realm.git",
-      demoVideo: demo1
     },
     {
       id: "be-5",
